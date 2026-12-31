@@ -1,5 +1,11 @@
 import { useState, type ReactNode } from 'react'
 import { ThemeToggle } from '@/components/theme-toggle'
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion'
 import { Badge } from '@/components/ui/badge'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -130,22 +136,39 @@ function App() {
 
         <Tile className="md:col-span-7">
           <Label>Experience</Label>
-          <ul className="divide-y border-y">
+          <Accordion className="border-y">
             {experience.map((job) => (
-              <li
+              <AccordionItem
                 key={job.title}
-                className={cn(
-                  'flex justify-between gap-3 py-2',
-                  dim(job.areas),
-                )}
+                value={job.title}
+                className={dim(job.areas)}
               >
-                <span>{job.title}</span>
-                <span className="shrink-0 text-muted-foreground tabular-nums">
-                  {job.when}
-                </span>
-              </li>
+                <AccordionTrigger className="items-center gap-3 py-2 font-sans font-normal hover:text-primary hover:no-underline">
+                  <span className="flex-1">{job.title}</span>
+                  <span className="shrink-0 text-muted-foreground tabular-nums">
+                    {job.when}
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent>
+                  <div className="space-y-3 border-l-2 border-primary pl-4">
+                    <p>{job.story}</p>
+                    <dl className="space-y-3">
+                      <div>
+                        <dt className="font-semibold">What I took from it</dt>
+                        <dd className="text-muted-foreground">{job.learned}</dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold">Off the résumé</dt>
+                        <dd className="text-muted-foreground">
+                          {job.offResume}
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
             ))}
-          </ul>
+          </Accordion>
         </Tile>
 
         <Tile className="md:col-span-5">

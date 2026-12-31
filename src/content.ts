@@ -29,19 +29,47 @@ export const facts = [
   { label: 'Based in', value: 'Los Angeles' },
 ]
 
-export const experience: { title: string; when: string; areas: Area[] }[] = [
+// The last three fields show when a visitor opens a row.
+export const experience: {
+  title: string
+  when: string
+  areas: Area[]
+  story: string
+  learned: string
+  offResume: string
+}[] = [
   {
     title: 'Quantitative Engineer, TCW',
     when: '2025 – Present',
     areas: ['quant', 'data'],
+    story: '[How you got there and what the job was really like.]',
+    learned: '[Something this job taught you about how you work.]',
+    offResume: '[A moment, side quest or detail your résumé leaves out.]',
   },
   {
     title: 'Student Supervisor, California State University - Northridge',
-    when: '2023 - 2025',
+    when: '2023 – 2025',
     areas: ['it', 'support'],
+    story: '[How you got there and what the job was really like.]',
+    learned: '[Something this job taught you about how you work.]',
+    offResume: '[A moment, side quest or detail your résumé leaves out.]',
   },
-  { title: 'Software Engineer Intern, Entertainment Partners', when: '2024', areas: ['data', 'eng'] },
-  { title: 'Computer Management & Maintenance Intern, LACMA', when: '2022 - 2023', areas: ['data', 'eng'] },
+  {
+    title: 'Software Engineer Intern, Entertainment Partners',
+    when: '2024',
+    areas: ['data', 'eng'],
+    story: '[How you got there and what the job was really like.]',
+    learned: '[Something this job taught you about how you work.]',
+    offResume: '[A moment, side quest or detail your résumé leaves out.]',
+  },
+  {
+    title: 'Computer Management & Maintenance Intern, LACMA',
+    when: '2022 – 2023',
+    areas: ['data', 'eng'],
+    story: '[How you got there and what the job was really like.]',
+    learned: '[Something this job taught you about how you work.]',
+    offResume: '[A moment, side quest or detail your résumé leaves out.]',
+  },
 ]
 
 export const skills: { name: string; areas: Area[] }[] = [
