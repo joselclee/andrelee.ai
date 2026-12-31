@@ -4,6 +4,10 @@ Personal portfolio site: Vite, React, TypeScript, Tailwind v4, shadcn (`base-veg
 
 Commands: `npm run dev`, `npm run lint`, `npm run build`. Run lint and build after changes.
 
+## Design
+
+Read [DESIGN.md](DESIGN.md) before changing anything visible (layout, color, type, spacing, motion, components), and follow it.
+
 ## Where things live
 
 - `src/content.ts`: all the text on the page. Most additions only need this file.
@@ -16,7 +20,7 @@ Commands: `npm run dev`, `npm run lint`, `npm run build`. Run lint and build aft
 When asked to add a job, skill, project or other detail:
 
 1. Read the matching `.tex` file first: `experience.tex`, `education.tex`, `skills.tex` or `projects.tex`. `resume.tex` shows which sections are in the current résumé. `projects.tex` is not included in it, so ask before using anything from there. Skip commented-out entries.
-2. Add it to the matching export in `src/content.ts`. Keep entries short: the site lists roles and skills, not résumé bullet points.
+2. Add it to the matching export in `src/content.ts`. Keep titles and skills short. Each job also has `story`, `learned` and `offResume`, shown when a visitor opens its row. They are personal, first-person text that the résumé can't supply: use what the user tells you, don't turn résumé bullets into them.
 3. Tag it with one or more `areas` ids from the top of `content.ts`.
 4. List experience newest first, and write date ranges with an en dash (`2023 – 2025`).
 
