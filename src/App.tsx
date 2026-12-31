@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { QuestionDeck } from '@/components/question-deck'
 import { ThemeToggle } from '@/components/theme-toggle'
 import {
   Accordion,
@@ -11,10 +12,12 @@ import { Button, buttonVariants } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import {
   areas,
+  education,
   experience,
-  exploring,
   facts,
   profile,
+  questions,
+  rugby,
   skills,
   work,
   type Area,
@@ -55,6 +58,44 @@ function Label({ children }: { children: ReactNode }) {
   )
 }
 
+// A row that opens to show more. font-sans undoes the serif on its h3 wrapper.
+function DetailRow({
+  title,
+  when,
+  className,
+  children,
+}: {
+  title: string
+  when: string
+  className?: string
+  children: ReactNode
+}) {
+  return (
+    <AccordionItem value={title} className={className}>
+      <AccordionTrigger className="items-center gap-3 py-2 font-sans font-normal hover:text-primary hover:no-underline">
+        <span className="flex-1">{title}</span>
+        <span className="shrink-0 text-muted-foreground tabular-nums">
+          {when}
+        </span>
+      </AccordionTrigger>
+      <AccordionContent>
+        <div className="space-y-3 border-l-2 border-primary pl-4">
+          {children}
+        </div>
+      </AccordionContent>
+    </AccordionItem>
+  )
+}
+
+function Detail({ term, children }: { term: string; children: ReactNode }) {
+  return (
+    <div>
+      <dt className="font-semibold">{term}</dt>
+      <dd className="text-muted-foreground">{children}</dd>
+    </div>
+  )
+}
+
 function App() {
   const [filter, setFilter] = useState<Filter>('all')
 
@@ -81,7 +122,15 @@ function App() {
             {profile.links.map(({ label, url }) => (
               <li key={label}>
                 {url ? (
-                  <a className="underline underline-offset-4" href={url}>
+                  <a
+                    className="underline underline-offset-4"
+                    href={url}
+                    // A mail link opens the mail app; a new tab would stay blank.
+                    {...(url.startsWith('http') && {
+                      target: '_blank',
+                      rel: 'noopener noreferrer',
+                    })}
+                  >
                     {label}
                   </a>
                 ) : (
@@ -138,35 +187,18 @@ function App() {
           <Label>Experience</Label>
           <Accordion className="border-y">
             {experience.map((job) => (
-              <AccordionItem
+              <DetailRow
                 key={job.title}
-                value={job.title}
+                title={job.title}
+                when={job.when}
                 className={dim(job.areas)}
               >
-                <AccordionTrigger className="items-center gap-3 py-2 font-sans font-normal hover:text-primary hover:no-underline">
-                  <span className="flex-1">{job.title}</span>
-                  <span className="shrink-0 text-muted-foreground tabular-nums">
-                    {job.when}
-                  </span>
-                </AccordionTrigger>
-                <AccordionContent>
-                  <div className="space-y-3 border-l-2 border-primary pl-4">
-                    <p>{job.story}</p>
-                    <dl className="space-y-3">
-                      <div>
-                        <dt className="font-semibold">What I took from it</dt>
-                        <dd className="text-muted-foreground">{job.learned}</dd>
-                      </div>
-                      <div>
-                        <dt className="font-semibold">Off the résumé</dt>
-                        <dd className="text-muted-foreground">
-                          {job.offResume}
-                        </dd>
-                      </div>
-                    </dl>
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
+                <p>{job.story}</p>
+                <dl className="space-y-3">
+                  <Detail term="What I took from it">{job.learned}</Detail>
+                  <Detail term="Off the résumé">{job.offResume}</Detail>
+                </dl>
+              </DetailRow>
             ))}
           </Accordion>
         </Tile>
@@ -184,8 +216,40 @@ function App() {
           </ul>
         </Tile>
 
+        <Tile className="md:col-span-12">
+          <Label>Education</Label>
+          <div
+            className={cn(
+              'flex flex-wrap justify-between gap-x-3',
+              dim(education.areas),
+            )}
+          >
+            <div>
+              <h3 className="text-2xl font-semibold">{education.school}</h3>
+              <p>{education.degree}</p>
+            </div>
+            <span className="text-muted-foreground tabular-nums">
+              {education.when}
+            </span>
+          </div>
+          <Accordion className="border-y">
+            <DetailRow
+              title="Rugby"
+              when={rugby.when}
+              className={dim(rugby.areas)}
+            >
+              <p>{rugby.story}</p>
+              <dl className="space-y-3">
+                <Detail term="Team">{rugby.team}</Detail>
+                <Detail term="Position">{rugby.position}</Detail>
+                <Detail term="What I took from it">{rugby.learned}</Detail>
+              </dl>
+            </DetailRow>
+          </Accordion>
+        </Tile>
+
         <Tile className={cn('md:col-span-8', dim(work.areas))}>
-          <Label>Selected work</Label>
+          <Label>Recent Work</Label>
           {/* Decorative only: it does not show real data. */}
           <svg
             className="h-28 w-full rounded-lg bg-secondary"
@@ -203,13 +267,9 @@ function App() {
           <p className="text-muted-foreground">{work.summary}</p>
         </Tile>
 
-        <Tile className={cn('md:col-span-4', dim(exploring.areas))}>
-          <Label>Currently exploring</Label>
-          <ul className="space-y-2 font-heading text-2xl font-semibold">
-            {exploring.topics.map((topic) => (
-              <li key={topic}>{topic}</li>
-            ))}
-          </ul>
+        <Tile className={cn('md:col-span-4', dim(questions.flatMap((item) => item.areas)))}>
+          <Label>Open questions</Label>
+          <QuestionDeck />
         </Tile>
       </div>
     </main>

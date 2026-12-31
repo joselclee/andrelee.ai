@@ -72,6 +72,35 @@ export const experience: {
   },
 ]
 
+export const education: {
+  school: string
+  degree: string
+  when: string
+  areas: Area[]
+} = {
+  school: 'California State University, Northridge',
+  degree: 'B.S. in Computer Science',
+  when: '2025',
+  areas: ['eng', 'data'],
+}
+
+// A subsection of Education. Everything after `areas` shows when it is opened.
+export const rugby: {
+  when: string
+  areas: Area[]
+  team: string
+  position: string
+  story: string
+  learned: string
+} = {
+  when: '2024',
+  areas: ['other'],
+  team: 'CSUN Rugby',
+  position: 'Treasurer & Player',
+  story: 'I hadn\'t played rugby in 4 years but couldn\'t resist the opportunity to play again. I joined and immediately pitched for funding, presenting growth projections while playing in the 2024 season, which helped revive the team and win best new team at CSUN that year.',
+  learned: 'You can be a superstar but the team\'s performance is always the driver. I learned to be a better teammate and leader, and that the best way to lead is by example.',
+}
+
 export const skills: { name: string; areas: Area[] }[] = [
   { name: 'Python', areas: ['quant', 'eng'] },
   { name: 'SQL', areas: ['data'] },
@@ -82,17 +111,32 @@ export const skills: { name: string; areas: Area[] }[] = [
   { name: 'Data pipelines', areas: ['data', 'eng'] },
   { name: 'React', areas: ['eng'] },
   { name: 'Cloud', areas: ['eng'] },
-  { name: 'Rugby', areas: ['other'] },
 ]
 
 export const work: { title: string; summary: string; areas: Area[] } = {
   title: 'A personal project on investment analytics and risk management',
   summary:
-    '[One or two lines on the problem and what you built, in your own time.]',
+    'I wanted an easier way to view my portfolio and analyze my risk exposure. I built a web application that pulls in my portfolio data and provides analytics and visualizations to help me make better investment decisions.',
   areas: ['quant', 'data'],
 }
 
-export const exploring: { topics: string[]; areas: Area[] } = {
-  topics: ['AI assisted financial analysis', '', 'Internet of things with houseplants'],
-  areas: ['other'],
-}
+// Open questions. `why` and `tried` show when a visitor opens one.
+export const questions: {
+  question: string
+  areas: Area[]
+  why: string
+  tried: string
+}[] = [
+  {
+    question: 'How far can I trust AI with a financial analysis?',
+    areas: ['other'],
+    why: '[Why this question has your attention.]',
+    tried: '[What you have tried or read, and what you think so far.]',
+  },
+  {
+    question: 'Can a houseplant tell me it’s thirsty?',
+    areas: ['other'],
+    why: '[Why this question has your attention.]',
+    tried: '[What you have tried or read, and what you think so far.]',
+  },
+]

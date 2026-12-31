@@ -9,7 +9,7 @@ Token values live in `src/index.css` and are the source of truth. This file says
 - **Minimal at rest, detail on request.** Show a short line; let the visitor open the rest.
 - **Personal.** Content should say what a résumé can't.
 - **No greeting headlines** such as "Hello!" or "Hi, I'm".
-- **Nothing that reads as performance data.** The chart in Selected work is decoration.
+- **Nothing that reads as performance data.** The chart in Recent Work is decoration.
 
 ## Color
 
@@ -37,7 +37,6 @@ Two faces: **Cormorant Garamond** (`font-heading`) for display, **Inter** (`font
 |---|---|
 | Name (one per page) | `h1`: `text-5xl font-semibold` |
 | Feature title | `h3`: `text-2xl font-semibold` |
-| Large list (Currently exploring) | `font-heading text-2xl font-semibold` |
 | Tile label | the `Label` component |
 | Body | `text-sm`, inherited from `Card` |
 | Intro line | `text-base` |
@@ -68,6 +67,8 @@ Subtle: fades, color changes and small shifts. No bouncing, parallax or scroll-t
 
 - Use shadcn components from `src/components/ui`. Add missing ones with `npx shadcn add <name>`.
 - Those files are ours to edit, and `accordion.tsx` has been. Never re-add an existing component with `--overwrite`.
+- Expandable rows use `DetailRow` and `Detail` in `App.tsx`. Don't restyle an accordion by hand.
+- Open questions uses `QuestionDeck`: one item at a time, swapped with a fade. Keep hidden faces in the same grid cell so the tile does not change height.
 - Icons come from `lucide-react`.
 - Filtering fades non-matching items to `opacity-25` with the `dim` helper. It doesn't hide or reorder them.
 - Interactive elements must work by keyboard, show focus and, if icon-only, have an `aria-label`.
