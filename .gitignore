@@ -171,3 +171,6 @@ pnpm-debug.log*
 *.njsproj
 *.sln
 *.sw?
+
+# Resume source (contains personal details)
+LaTeX Resume/
